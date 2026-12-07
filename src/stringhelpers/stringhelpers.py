@@ -71,11 +71,14 @@ def similarity(df, text: str, to_match: str) -> pd.Series:
 
     mask = (df[text].notna()) & (df[to_match].notna())
     lower_mask = (df[text].str.lower()) != (df[to_match].str.lower())
-    ratio = df.loc[(mask) & (lower_mask), [text, to_match]].apply(
-        lambda x: SM(None, x[text], x[to_match]).ratio(), axis=1
-    )
+    to_compare = df.loc[(mask) & (lower_mask), [text, to_match]]
 
-    return ratio.reindex(df.index, fill_value=1.0)
+    # 1.0 when a value is missing or strings only differ by case
+    ratio = pd.Series(1.0, index=df.index, dtype="float64")
+    ratio.loc[to_compare.index] = [
+        SM(None, a, b).ratio() for a, b in zip(to_compare[text], to_compare[to_match])
+    ]
+    return ratio
 
 
 def drop_prefix(
@@ -172,7 +175,10 @@ def concatenate_similar(
     res = res.sort_values("ratio", ascending=False)
 
     # group names by group (similar names are in the same group) and add a score
-    mapper = similarity_map(res, _col1, _col2).reset_index()
+    if res.empty:
+        mapper = pd.DataFrame({"id": pd.Series(dtype=df[col1].dtype), "group": pd.Series(dtype="int64")})
+    else:
+        mapper = similarity_map(res, _col1, _col2).reset_index()
 
     # copy full name to mapper
     if prefix is not None:
@@ -184,6 +190,9 @@ def concatenate_similar(
         mapper["_name"] = mapper[col1]
         mapper.loc[mapper["_name"].isna(), "_name"] = mapper[col2]
         mapper = mapper[["id", "group", "_name"]].copy()
+    else:
+        # without prefix, the compared strings are the full names
+        mapper["_name"] = mapper["id"]
 
     mapper["score"] = match_score(
         mapper["id"],
