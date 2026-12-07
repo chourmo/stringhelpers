@@ -19,12 +19,12 @@ version = "0.2.2"
 [tool.pixi.dependencies]
 python = ">=3.11,<3.15"
 pandas = ">=3.0.5,<4"
-pandasgraph = "*"
+pandasgraph = ">=0.4.3,<0.5"
 pytest = ">=9.0.3,<10"
 
 [tool.pixi.package.run-dependencies]
 pandas = ">=3.0.5,<4"
-pandasgraph = "*"
+pandasgraph = ">=0.4.3,<0.5"
 
 [tool.pixi.package.build]
 backend = { name = "pixi-build-python", version = "0.*" }
