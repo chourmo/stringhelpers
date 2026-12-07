@@ -228,7 +228,7 @@ environments:
       - conda: https://prefix.dev/conda-forge/noarch/tzdata-2026e-h5d301ff_0.conda
       - conda: https://prefix.dev/conda-forge/noarch/urllib3-2.8.0-pyh5ded981_1.conda
       - conda: https://prefix.dev/conda-forge/noarch/xyzservices-2026.9.1-pyhd8ed1ab_0.conda
-      - conda: https://prefix.dev/urbandev/noarch/pandasgraph-0.4.1-pyh4616a5c_0.conda
+      - conda: https://prefix.dev/urbandev/noarch/pandasgraph-0.4.3-pyh4616a5c_0.conda
       - pypi: ./
       osx-arm64:
       - conda: https://prefix.dev/conda-forge/noarch/branca-0.8.2-pyhd8ed1ab_0.conda
@@ -421,7 +421,7 @@ environments:
       - conda: https://prefix.dev/conda-forge/osx-arm64/zlib-1.3.2-hd9a3630_4.conda
       - conda: https://prefix.dev/conda-forge/osx-arm64/zlib-ng-2.3.3-h31dac16_1.conda
       - conda: https://prefix.dev/conda-forge/osx-arm64/zstd-1.5.7-hf451053_7.conda
-      - conda: https://prefix.dev/urbandev/noarch/pandasgraph-0.4.1-pyh4616a5c_0.conda
+      - conda: https://prefix.dev/urbandev/noarch/pandasgraph-0.4.3-pyh4616a5c_0.conda
       - pypi: ./
       win-64:
       - conda: https://prefix.dev/conda-forge/noarch/_python_abi3_support-1.0-hd8ed1ab_3.conda
@@ -606,7 +606,7 @@ environments:
       - conda: https://prefix.dev/conda-forge/win-64/zlib-1.3.2-h6590445_4.conda
       - conda: https://prefix.dev/conda-forge/win-64/zlib-ng-2.3.3-h0261ad2_1.conda
       - conda: https://prefix.dev/conda-forge/win-64/zstd-1.5.7-h534d264_7.conda
-      - conda: https://prefix.dev/urbandev/noarch/pandasgraph-0.4.1-pyh4616a5c_0.conda
+      - conda: https://prefix.dev/urbandev/noarch/pandasgraph-0.4.3-pyh4616a5c_0.conda
       - pypi: ./
 packages:
 - conda: https://prefix.dev/conda-forge/linux-64/_openmp_mutex-4.5-20_gnu.conda
@@ -9070,21 +9070,21 @@ packages:
     - zstd >=1.5.7,<1.6.0a0
   size: 387535
   timestamp: 1786599623274
-- conda: https://prefix.dev/urbandev/noarch/pandasgraph-0.4.1-pyh4616a5c_0.conda
-  sha256: 9e31d569d0c50960ad13a51ba010546694f1288f62882e2215922cd2403739a7
-  md5: f7fa699aca4ba42112884aa788670f21
+- conda: https://prefix.dev/urbandev/noarch/pandasgraph-0.4.3-pyh4616a5c_0.conda
+  sha256: b0c490ae7d8289daaaa4105774c5723368c25b494f6ca7b29e935ea266ff7697
+  md5: 270f9012581617b5fd9c3fb012c69a8f
   depends:
   - pandas >=3.0.3,<4
   - geopandas >=1.1.4,<2
-  - pyarrow >=24.0.0,<25
+  - pyarrow >=24.0.0,<27
   - numpy >=2.5.1,<3
   - scipy >=1.18.0,<2
   - python >=3.11
   - python *
   license: MIT
   run_exports: {}
-  size: 13089
-  timestamp: 1786884645820
+  size: 15227
+  timestamp: 1796673413607
 - pypi: ./
   name: stringhelpers
   requires_dist:
