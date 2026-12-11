@@ -18,9 +18,9 @@ version = "0.2.3"
 
 [tool.pixi.dependencies]
 python = ">=3.11,<3.15"
-pandas = ">=3.0.5,<4"
+pandas = ">=3.1.2,<4"
 pandasgraph = ">=0.4.3,<0.5"
-pytest = ">=9.0.3,<10"
+pytest = ">=9.2.0,<10"
 
 [tool.pixi.package.run-dependencies]
 pandas = ">=3.0.5,<4"
