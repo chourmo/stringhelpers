@@ -5,7 +5,7 @@ license = "MIT"
 name = "stringhelpers"
 requires-python = ">= 3.11"
 version = "0.2.5"
-dependencies = ["pandas"]
+dependencies = ["pandas", "pyarrow>=24.0.0,<27"]
 
 [tool.pixi.workspace]
 channels = ["https://prefix.dev/urbandev", "conda-forge"]
@@ -19,12 +19,14 @@ version = "0.2.5"
 [tool.pixi.dependencies]
 python = ">=3.11,<3.15"
 pandas = ">=3.1.2,<4"
-pandasgraph = ">=0.8.0,<0.9"
+pyarrow = ">=24.0.0,<27"
+pandasgraph = ">=0.10.0,<0.11"
 pytest = ">=9.2.0,<10"
 
 [tool.pixi.package.run-dependencies]
 pandas = ">=3.0.5,<4"
-pandasgraph = ">=0.8.0,<0.9"
+pyarrow = ">=24.0.0,<27"
+pandasgraph = ">=0.10.0,<0.11"
 
 [tool.pixi.package.build]
 backend = { name = "pixi-build-python", version = "0.*" }
