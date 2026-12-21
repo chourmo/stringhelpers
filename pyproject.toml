@@ -4,7 +4,7 @@ description = "Helpers for string-related workflows"
 license = "MIT"
 name = "stringhelpers"
 requires-python = ">= 3.11"
-version = "0.2.5"
+version = "0.2.6"
 dependencies = ["pandas", "pyarrow>=24.0.0,<27"]
 
 [tool.pixi.workspace]
@@ -14,7 +14,7 @@ preview = ["pixi-build"]
 
 [tool.pixi.package]
 name = "stringhelpers"
-version = "0.2.5"
+version = "0.2.6"
 
 [tool.pixi.dependencies]
 python = ">=3.11,<3.15"
