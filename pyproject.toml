@@ -3,9 +3,9 @@ authors = [{name = "chourmo", email = "vincenttinet@icloud.com"}]
 description = "Helpers for string-related workflows"
 license = "MIT"
 name = "stringhelpers"
-requires-python = ">= 3.11"
+requires-python = ">=3.12"
 version = "0.2.7"
-dependencies = ["pandas", "pyarrow>=24.0.0,<27"]
+dependencies = ["pandas>=3.0.5,<4", "pyarrow>=24.0.0,<27"]
 
 [tool.pixi.workspace]
 channels = ["https://prefix.dev/urbandev", "conda-forge"]
@@ -17,13 +17,15 @@ name = "stringhelpers"
 version = "0.2.7"
 
 [tool.pixi.dependencies]
-python = ">=3.11,<3.15"
+ruff = ">=0.17.8,<0.18"
+python = ">=3.12,<3.15"
 pandas = ">=3.1.2,<4"
 pyarrow = ">=24.0.0,<27"
 pandasgraph = ">=0.16.0,<2"
 pytest = ">=9.2.0,<10"
 
 [tool.pixi.package.run-dependencies]
+python = ">=3.12"
 pandas = ">=3.0.5,<4"
 pyarrow = ">=24.0.0,<27"
 pandasgraph = ">=0.16.0,<2"
@@ -38,6 +40,8 @@ hatchling = "==1.26.3"
 stringhelpers = { path = ".", editable = true }
 
 [tool.pixi.tasks]
+lint = "ruff check src tests"
+format = "ruff format src tests"
 test = "pytest"
 
 [tool.pytest.ini_options]
@@ -48,3 +52,26 @@ filterwarnings = ["error::pandasgraph.PandasGraphDeprecationWarning"]
 [build-system]
 build-backend = "hatchling.build"
 requires = ["hatchling"]
+
+# the oldest supported versions, tested by the CI: the lower bounds of the
+# run-dependencies
+[tool.pixi.feature.oldest.dependencies]
+python = "3.12.*"
+pandas = "3.0.5.*"
+pyarrow = "24.0.0.*"
+pandasgraph = { version = "0.16.0.*", channel = "https://prefix.dev/urbandev" }
+pytest = ">=9.2.0,<10"
+
+[tool.pixi.feature.oldest.pypi-dependencies]
+stringhelpers = { path = ".", editable = true }
+
+[tool.pixi.environments]
+oldest = { features = ["oldest"], no-default-feature = true }
+
+[tool.ruff]
+line-length = 88
+target-version = "py312"
+
+[tool.ruff.lint]
+# pycodestyle, pyflakes, import sorting, bugbear, pyupgrade
+select = ["E", "W", "F", "I", "B", "UP"]

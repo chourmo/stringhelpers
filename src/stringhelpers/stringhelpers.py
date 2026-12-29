@@ -9,7 +9,7 @@ from pandas.api.types import is_string_dtype
 
 
 def similarity_map(df, col1, col2):
-    """Create a similarity map between two columns of strings, returning a dataframe with integer ids and components"""
+    """Similarity map between two columns of strings: integer ids and components"""
     values = pd.concat([df[col1], df[col2]], ignore_index=True)
     mapper, values = pd.factorize(values)
     mapper = pd.Series(values).reset_index(name="id")
@@ -58,7 +58,7 @@ def _special_count(s: pd.Series) -> pd.Series:
 
 
 def match_score(df, upper_weight=3, diacritic_weight=4, special_weight=2):
-    """Create a score for string matching based on length, number of uppercase letters and diacritics"""
+    """Score for string matching: length, upper case letters, diacritics and specials"""
     diacritics = _diacritic_count(df) * diacritic_weight
     length = df.str.len()
     upper = _upper_count(df) * upper_weight
@@ -76,7 +76,8 @@ def similarity(df, text: str, to_match: str) -> pd.Series:
     # 1.0 when a value is missing or strings only differ by case
     ratio = pd.Series(1.0, index=df.index, dtype="float64")
     ratio.loc[to_compare.index] = [
-        SM(None, a, b).ratio() for a, b in zip(to_compare[text], to_compare[to_match])
+        SM(None, a, b).ratio()
+        for a, b in zip(to_compare[text], to_compare[to_match], strict=True)
     ]
     return ratio
 
@@ -111,7 +112,7 @@ def drop_prefix(
 
 
 def pattern_from_list(strings: list[str], capitalize=False) -> str:
-    """Create a regex pattern from a list of strings, sorted by length in descending order.
+    """Regex pattern from a list of strings, the longest ones first.
     This is useful for matching prefixes in a string."""
     if not isinstance(strings, list):
         raise TypeError("strings must be a list of strings")
@@ -138,7 +139,10 @@ def concatenate_similar(
     diacritic_weight: float = 4,
     special_weight: float = 2,
 ):
-    """Return a unified string, if strings are equal or one is None, return the other value, if strings are similar return the one with best score, else concatenate strings with separator
+    """Return a unified string.
+
+    If the strings are equal or one is missing, return the other value; if they are
+    similar, return the one with the best score; else join them with the separator.
 
     Args:
         - df: Dataframe with two columns to compare
@@ -146,7 +150,8 @@ def concatenate_similar(
         - col2: second column to compare
         - separator: separator to use if strings are not similar
         - prefix: optional list of prefixes to drop before comparing strings
-        - threshold: similarity threshold to consider strings as similar (based on SequenceMatcher ratio)
+        - threshold: similarity above which strings are similar (ratio of
+          SequenceMatcher)
         - upper_weight: weight for upper case letters in similarity score
         - diacritic_weight: weight for diacritic letters in similarity score
         - special_weight: weight for special characters in similarity score
@@ -176,7 +181,9 @@ def concatenate_similar(
 
     # group names by group (similar names are in the same group) and add a score
     if res.empty:
-        mapper = pd.DataFrame({"id": pd.Series(dtype=df[col1].dtype), "group": pd.Series(dtype="int64")})
+        mapper = pd.DataFrame(
+            {"id": pd.Series(dtype=df[col1].dtype), "group": pd.Series(dtype="int64")}
+        )
     else:
         mapper = similarity_map(res, _col1, _col2).reset_index()
 

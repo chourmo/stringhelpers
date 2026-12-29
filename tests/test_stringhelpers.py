@@ -20,7 +20,9 @@ def values(s: pd.Series) -> list:
 
 @pytest.mark.parametrize("prefix", [None, ["Rue", "Avenue"]])
 def test_similar_names_unified(prefix):
-    df = frame(["Rue de la Gare", "rue de la gare"], ["rue de la gare", "Rue de la Gare"])
+    df = frame(
+        ["Rue de la Gare", "rue de la gare"], ["rue de la gare", "Rue de la Gare"]
+    )
     # the name with the best score (upper case letters) is kept, on both rows
     assert values(sh.concatenate_similar(df, "g", "d", prefix=prefix)) == [
         "Rue de la Gare",
@@ -66,8 +68,14 @@ def test_not_string_columns():
 
 
 def test_drop_prefix():
-    s = pd.Series(["Rue des Lilas", "avenue Foch", "Place Bellecour"], dtype="string[pyarrow]")
-    assert values(sh.drop_prefix(s, ["Rue", "Avenue"])) == ["des Lilas", "Foch", "Place Bellecour"]
+    s = pd.Series(
+        ["Rue des Lilas", "avenue Foch", "Place Bellecour"], dtype="string[pyarrow]"
+    )
+    assert values(sh.drop_prefix(s, ["Rue", "Avenue"])) == [
+        "des Lilas",
+        "Foch",
+        "Place Bellecour",
+    ]
 
 
 def test_similarity():
